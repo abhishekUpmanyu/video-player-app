@@ -1,0 +1,34 @@
+--- src/components/ThreeVideoPlayer.tsx
++++ src/components/ThreeVideoPlayer.tsx
+@@ -101,6 +101,7 @@
+     }
+ 
+     video.addEventListener('loadedmetadata', () => setDuration(video.duration));
++    video.addEventListener('timeupdate', () => setCurrentTime(video.currentTime));
+     video.addEventListener('play', () => setIsPlaying(true));
+     video.addEventListener('pause', () => setIsPlaying(false));
+ 
+@@ -131,18 +132,8 @@
+ 
+     // 6. Animation Loop
+     let animationFrameId: number;
+-    let lastTimeUpdate = -1;
+-    let logCount = 0;
+     const render = () => {
+-      if(logCount++ % 60 === 0) console.log("render bounds", renderer.domElement.width, renderer.domElement.height);
+       renderer.render(scene, camera);
+-      
+-      // Update Context time exactly when it diverges enough from previously updated time 
+-      // This throttling limits React render overhead and keeps the 60fps local tracking possible
+-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+-        // Force the VideoTexture to update on the GPU since the video isn't in the DOM 
+-        videoTexture.needsUpdate = true;
+-        
+-        if (Math.abs(video.currentTime - lastTimeUpdate) > 0.03) {
+-          setCurrentTime(video.currentTime);
+-          lastTimeUpdate = video.currentTime;
+-        }
+-      }
+       animationFrameId = requestAnimationFrame(render);
+     };
+     render();

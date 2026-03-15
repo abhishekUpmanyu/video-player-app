@@ -1,0 +1,71 @@
+.transcript-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 32px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.transcript-title {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #666666;
+}
+
+.transcript-text {
+  line-height: 2;
+  font-size: 1.05rem;
+  color: #333333;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.word-text {
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+  color: #555555;
+}
+
+.word-text:hover {
+  background-color: #f5f5f5;
+}
+
+.word.active .word-text {
+  background-color: #FFF3CD;
+  color: #333333;
+}
+
+.word.skipped .word-text {
+  text-decoration: line-through;
+  opacity: 0.4;
+  color: #999999;
+}
+
+.floating-skip-btn {
+  position: absolute;
+  transform: translateX(-50%);
+  background-color: #2c2c2c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  cursor: pointer;
+  z-index: 100;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.floating-skip-btn:hover {
+  background-color: #404040;
+}

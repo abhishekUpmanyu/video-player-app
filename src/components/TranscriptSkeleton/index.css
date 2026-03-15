@@ -1,0 +1,39 @@
+/* Container for the skeleton lines */
+.transcript-skeleton-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* Spacing between "lines" of text */
+  padding: 32px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Individual skeleton line */
+.skeleton-shimmer-line {
+  height: 24px;
+  /* Match this to your transcript's font size */
+  border-radius: 4px;
+  background: #f6f7f8;
+
+  /* The shimmer gradient */
+  background-image: linear-gradient(90deg,
+      #eee 8%,
+      #f5f5f5 18%,
+      #eee 33%);
+  background-size: 200% 100%;
+
+  /* The animation loop */
+  animation: shimmer 1.5s linear infinite forwards;
+}
+
+/* Keyframes to move the gradient from left to right */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
